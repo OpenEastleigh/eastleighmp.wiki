@@ -45,5 +45,5 @@ twurl -d 'status=Test tweet using the POST statuses/update endpoint. What happen
 Post tweets from a file
 
 ```
-xargs -I{} twurl -d 'status={}' /1.1/statuses/update.json < tweets.txt
+xargs -0 -d '\n' -L 1 -I{} twurl -d 'status={}' /1.1/statuses/update.json < tweets.txt
 ```
