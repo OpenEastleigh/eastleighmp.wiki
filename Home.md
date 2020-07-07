@@ -76,6 +76,18 @@ Keep tweets to max size with jq
 jq --raw-output '.statuses[].full_text[:280]'
 ```
 
+Test whether first overflow character is a space with jq
+
+```
+jq --raw-output '.statuses[].full_text[280:281] | test("\\s")'
+```
+
+Trim any trailing part word with jq
+
+```
+jq '.statuses[0].full_text | if (.[12:13] | test ("\\S")) then .[:12] | sub("\\S*$";"") else .[:12] end'
+```
+
 Post tweets from a file - does not handle new lines!
 
 ```
