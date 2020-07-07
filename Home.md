@@ -44,6 +44,12 @@ Strip out mentions
 sed 's/\B@\([a-zA-Z0-9_]\+\)/\1/g'
 ```
 
+Strip out mentions with jq
+
+```
+jq --raw-output '.statuses[].full_text | sub("\\B@(?<user>[a-zA-Z0-9_]+)"; .user)'
+```
+
 Post a tweet
 
 ```
@@ -60,6 +66,14 @@ Keep tweets to max size (cut to max size - 1 and remove any potential part word/
 
 ```
 cut -z -b 1-279 | sed "s/\S*$//"
+```
+
+Removing the last word on most tweets isn't great!
+
+Keep tweets to max size with jq
+
+```
+jq --raw-output '.statuses[].full_text[:280]'
 ```
 
 Post tweets from a file - does not handle new lines!
